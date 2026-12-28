@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "quickhud",
+  "version": "1.0.0",
+  "name": "Quick HUD",
+  "description": "Toggleable on-screen info. Open the menu with Right Alt.",
+  "environment": "client",
+  "entrypoints": { "client": ["com.example.quickhud.QuickHud"] },
+  "depends": { "fabricloader": ">=0.16.0", "minecraft": "1.21.1", "fabric-api": "*", "java": ">=21" }
+}
