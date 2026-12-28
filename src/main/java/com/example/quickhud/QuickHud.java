@@ -3,12 +3,13 @@ package com.example.quickhud;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
-import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
+import net.minecraft.util.Identifier;
 import org.lwjgl.glfw.GLFW;
 
 import java.io.IOException;
@@ -30,13 +31,14 @@ public class QuickHud implements ClientModInitializer {
     public void onInitializeClient() {
         load();
         openKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
-                "Open Quick HUD", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT_ALT, "Quick HUD"));
+                "Open Quick HUD", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT_ALT,
+                KeyBinding.Category.create(Identifier.of("quickhud", "main"))));
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (openKey.wasPressed()) {
                 if (client.currentScreen == null) client.setScreen(new HudScreen());
             }
         });
-        HudRenderCallback.EVENT.register((context, tickCounter) -> render(context));
+        HudElementRegistry.addLast(Identifier.of("quickhud", "hud"), (context, tickCounter) -> render(context));
     }
 
     private static void render(DrawContext context) {
@@ -54,7 +56,7 @@ public class QuickHud implements ClientModInitializer {
         }
         int y = 5;
         for (String line : lines) {
-            context.drawTextWithShadow(client.textRenderer, line, 5, y, 0xFFFFFF);
+            context.drawTextWithShadow(client.textRenderer, line, 5, y, 0xFFFFFFFF);
             y += 11;
         }
     }
